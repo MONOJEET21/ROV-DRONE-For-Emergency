@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0">
+    <!-- theme color for mobile browsers -->
+    <meta name="theme-color" content="#1e1e2f">
+    <title>MBA VIKRANT – AI Underwater Search Command Center</title>
+        <!-- Leaflet (free) + OpenStreetMap tiles for interactive mapping -->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            integrity="sha256-sA+e2Y0kN1fZkmw1vYwM3r2mXGkQvY1g2Qk5f5p5/PI=" crossorigin="" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-o9N1j8K8f+vV0sU5wQw+Ff3x0QK6i4X9m8q+g6+4wYw=" crossorigin=""></script>
+        <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- top navigation and status bar -->
+    <header class="header-bar" role="banner">
+        <div class="title-wrap">
+            <h1 class="title">MBA VIKRANT – AI Underwater Search Command Center</h1>
+            <div id="recording-indicator" class="recording-indicator" aria-hidden="true" title="Recording status"></div>
+        </div>
+        <div class="status-indicators" role="status" aria-live="polite">
+            <span id="connection-status" class="status">Connection: <strong>Connected</strong></span>
+            <span id="battery-status" class="status">Battery: <strong>100%</strong></span>
+            <span id="depth-status" class="status">Depth: <strong>0m</strong></span>
+        </div>
+        <div id="emergency-badge" class="badge standby" role="alert" aria-atomic="true">STANDBY</div>
+    </header>
+
+    <main class="dashboard-grid" role="main">
+        <!-- panel 1: camera with AI overlay -->
+        <section id="panel-camera" class="panel camera-panel" role="region" aria-label="Live camera feed with AI detection">
+            <div class="panel-header">Live Camera Feed</div>
+            <div class="feed-container">
+                <div id="video-placeholder" class="video-placeholder">VIDEO</div>
+                <div id="ai-overlay" class="ai-overlay"></div>
+            </div>
+            <div class="panel-footer">
+                <span id="ai-confidence">Confidence: <strong>High</strong></span>
+                <span id="ai-status">AI-assisted detection running</span>
+            </div>
+        </section>
+
+        <section id="panel-sonar" class="panel sonar-panel" role="region" aria-label="Animated sonar imaging">
+            <div class="panel-header">Sonar Imaging</div>
+            <canvas id="sonar-canvas" class="sonar-canvas"></canvas>
+            <div class="panel-footer">Low-visibility sonar scan active</div>
+        </section>
+
+        <section id="panel-gps" class="panel gps-panel" role="region" aria-label="GPS coordinates and markers">
+            <div class="panel-header">GPS &amp; Mapping</div>
+            <div class="gps-data">
+                <span id="latitude">Lat: 0.000000</span>
+                <span id="longitude">Lon: 0.000000</span>
+            </div>
+            <!-- interactive map area (OpenStreetMap via Leaflet) -->
+            <div id="map" class="map-container"></div>
+            <button id="mark-location">Mark Location</button>
+            <div id="last-marker" class="last-marker">No markers yet</div>
+            <div id="marker-log" class="marker-log"></div>
+        </section>
+
+        <section id="panel-health" class="panel health-panel" role="region" aria-label="System health metrics">
+            <div class="panel-header">System Health</div>
+            <div class="health-item">Battery: <progress id="battery-level" value="100" max="100"></progress></div>
+            <div class="health-item">Depth: <span id="system-depth">0m</span></div>
+            <div class="health-item">Signal: <span id="signal-strength">Connected</span></div>
+            <div class="health-item">AI Module: <span id="ai-module">Online</span></div>
+        </section>
+    </main>
+
+    <footer class="control-bar" role="toolbar" aria-label="Control actions">
+        <button id="emergency-stop" class="control emergency" aria-label="Emergency stop">EMERGENCY STOP</button>
+        <button id="return-surface" class="control" aria-label="Return to surface">Return to Surface</button>
+        <button id="toggle-recording" class="control" aria-label="Toggle mission recording">Start Recording</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
